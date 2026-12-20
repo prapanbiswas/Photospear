@@ -21,4 +21,7 @@ cpp/third_party/*
 !cpp/third_party/licenses/
 !cpp/third_party/licenses/**
 tools/synth_session/out/
+release-assets/
+SHA256SUMS.txt
+*.apk
 

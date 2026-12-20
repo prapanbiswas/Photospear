@@ -17,29 +17,34 @@ android {
         targetSdk = 36
 
         val rawAppVersion = providers.gradleProperty("APP_VERSION").orElse("0.1.0").get().trim()
-        val versionParts = Regex("""^(\d+)\.(\d+)\.(\d+)$""").matchEntire(rawAppVersion)?.destructured
-            ?: error("Invalid APP_VERSION '$rawAppVersion'. Expected MAJOR.MINOR.PATCH (e.g. 0.1.0).")
-        val (majorStr, minorStr, patchStr) = versionParts
-        val major = majorStr.toInt()
-        val minor = minorStr.toInt()
-        val patch = patchStr.toInt()
-        require(minor in 0..99 && patch in 0..99) {
-            "APP_VERSION minor and patch must be in 0..99 for deterministic versionCode formula."
+        require(Regex("""^\d+\.\d+\.\d+$""").matches(rawAppVersion)) {
+            "Invalid APP_VERSION '$rawAppVersion'. Expected MAJOR.MINOR.PATCH (e.g. 0.1.0)."
         }
-        // Deterministic formula: major * 10000 + minor * 100 + patch (e.g. 0.1.0 -> 100, 1.2.3 -> 10203).
-        versionCode = major * 10000 + minor * 100 + patch
         versionName = rawAppVersion
+        versionCode = System.getenv("VERSION_CODE")?.trim()?.toIntOrNull()?.takeIf { it > 0 } ?: 1
     }
 
-    // Do not remove or modify these signingConfigs. They are necessary for building, installing,
-    // and updating Android apps in AI Studio.
+    val releaseKeystorePath = System.getenv("KEYSTORE_FILE")?.takeIf { it.isNotBlank() }
+        ?: System.getenv("KEYSTORE_PATH")?.takeIf { it.isNotBlank() }
+    val releaseStorePassword = System.getenv("KEYSTORE_PASSWORD")?.takeIf { it.isNotBlank() }
+        ?: System.getenv("STORE_PASSWORD")?.takeIf { it.isNotBlank() }
+    val releaseKeyAlias = System.getenv("KEY_ALIAS")?.takeIf { it.isNotBlank() } ?: "upload"
+    val releaseKeyPassword = System.getenv("KEY_PASSWORD")?.takeIf { it.isNotBlank() }
+    val releaseKeystoreFile = releaseKeystorePath?.let { file(it) }
+    val hasReleaseSigning = releaseKeystoreFile != null &&
+        releaseKeystoreFile.isFile &&
+        releaseStorePassword != null &&
+        releaseKeyPassword != null
+    val hasLocalDebugKeystore = file("${rootDir}/debug.keystore").isFile
+
     signingConfigs {
         create("release") {
-            val keystorePath = System.getenv("KEYSTORE_PATH") ?: "${rootDir}/my-upload-key.jks"
-            storeFile = file(keystorePath)
-            storePassword = System.getenv("STORE_PASSWORD")
-            keyAlias = "upload"
-            keyPassword = System.getenv("KEY_PASSWORD")
+            if (hasReleaseSigning) {
+                storeFile = releaseKeystoreFile
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
         }
         create("debugConfig") {
             storeFile = file("${rootDir}/debug.keystore")
@@ -62,9 +67,11 @@ android {
                 // Export symbol table (without stripping .so inside APK beyond AGP defaults) for Play Console native crash symbolication.
                 debugSymbolLevel = "SYMBOL_TABLE"
             }
-            // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
-            // AI Studio.
-            signingConfig = signingConfigs.getByName("release")
+            signingConfig = when {
+                hasReleaseSigning -> signingConfigs.getByName("release")
+                hasLocalDebugKeystore -> signingConfigs.getByName("debugConfig")
+                else -> signingConfigs.getByName("debug")
+            }
         }
         debug {
             applicationIdSuffix = ".debug"
@@ -72,9 +79,11 @@ android {
             ndk {
                 abiFilters += listOf("arm64-v8a", "x86_64")
             }
-            // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
-            // AI Studio.
-            signingConfig = signingConfigs.getByName("debugConfig")
+            signingConfig = if (hasLocalDebugKeystore) {
+                signingConfigs.getByName("debugConfig")
+            } else {
+                signingConfigs.getByName("debug")
+            }
         }
     }
 

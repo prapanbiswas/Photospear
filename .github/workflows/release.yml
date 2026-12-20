@@ -1,0 +1,172 @@
+name: Release APK
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - 'LICENSE'
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build, Verify, and Publish APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Decode optional release keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            if [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
+              echo "::error::KEYSTORE_BASE64 is set, so KEYSTORE_PASSWORD, KEY_ALIAS, and KEY_PASSWORD must all be configured."
+              exit 1
+            fi
+            KEYSTORE_FILE="${RUNNER_TEMP}/release-signing.jks"
+            printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > "$KEYSTORE_FILE"
+            chmod 600 "$KEYSTORE_FILE"
+            echo "KEYSTORE_FILE=${KEYSTORE_FILE}" >> "$GITHUB_ENV"
+            echo "Release keystore decoded for signing."
+          else
+            echo "KEYSTORE_BASE64 secret not set; release APK will be signed with the debug key."
+          fi
+
+      - name: Run unit tests
+        run: ./gradlew --no-daemon test
+
+      - name: Run Android Lint
+        run: ./gradlew --no-daemon lint
+
+      - name: Build release APK
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: ./gradlew --no-daemon :app:assembleRelease
+
+      - name: Package APK and generate SHA-256 checksum
+        run: |
+          set -euo pipefail
+
+          VERSION_NAME=""
+          if [ -f gradle.properties ]; then
+            VERSION_NAME="$(grep -E '^APP_VERSION=' gradle.properties | tail -n 1 | cut -d'=' -f2- | tr -d '[:space:]' || true)"
+          fi
+          if [ -z "$VERSION_NAME" ]; then
+            VERSION_NAME="$(sed -nE 's/.*orElse\("([0-9]+\.[0-9]+\.[0-9]+)"\).*/\1/p' app/build.gradle.kts | head -n 1 || true)"
+          fi
+          if [ -z "$VERSION_NAME" ]; then
+            echo "::error::Could not read versionName from gradle.properties or app/build.gradle.kts."
+            exit 1
+          fi
+
+          APK_DIR="app/build/outputs/apk/release"
+          BUILT_APK="$(find "$APK_DIR" -maxdepth 2 -type f -name '*.apk' ! -name '*-androidTest.apk' | sort | head -n 1 || true)"
+          if [ -z "$BUILT_APK" ] || [ ! -f "$BUILT_APK" ]; then
+            echo "::error::No release APK was produced in ${APK_DIR}."
+            exit 1
+          fi
+
+          APK_NAME="SphereCam-v${VERSION_NAME}-build${GITHUB_RUN_NUMBER}.apk"
+          mkdir -p release-assets
+          rm -f release-assets/*
+          cp "$BUILT_APK" "release-assets/${APK_NAME}"
+          (
+            cd release-assets
+            sha256sum "$APK_NAME" > SHA256SUMS.txt
+          )
+
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            RELEASE_TAG="${GITHUB_REF_NAME}"
+          else
+            RELEASE_TAG="v${VERSION_NAME}-build${GITHUB_RUN_NUMBER}"
+          fi
+
+          IS_PRERELEASE="false"
+          if echo "$RELEASE_TAG" | grep -iqE '-(alpha|beta|rc)([._-]?[0-9]+)?($|[^a-zA-Z0-9])'; then
+            IS_PRERELEASE="true"
+          fi
+
+          echo "VERSION_NAME=${VERSION_NAME}" >> "$GITHUB_ENV"
+          echo "APK_NAME=${APK_NAME}" >> "$GITHUB_ENV"
+          echo "RELEASE_TAG=${RELEASE_TAG}" >> "$GITHUB_ENV"
+          echo "IS_PRERELEASE=${IS_PRERELEASE}" >> "$GITHUB_ENV"
+
+          echo "Packaged release-assets/${APK_NAME}"
+          echo "Release tag: ${RELEASE_TAG} (prerelease=${IS_PRERELEASE})"
+          cat release-assets/SHA256SUMS.txt
+
+      - name: Ensure release tag exists
+        run: |
+          set -euo pipefail
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            echo "Triggered by existing tag ${RELEASE_TAG}; skipping tag creation."
+            exit 0
+          fi
+
+          if git ls-remote --exit-code --tags origin "refs/tags/${RELEASE_TAG}" >/dev/null 2>&1; then
+            echo "Tag ${RELEASE_TAG} already exists on origin; reusing it."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "${RELEASE_TAG}" -m "SphereCam v${VERSION_NAME} (build ${GITHUB_RUN_NUMBER})"
+          git push origin "refs/tags/${RELEASE_TAG}"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.RELEASE_TAG }}
+          name: SphereCam v${{ env.VERSION_NAME }} (build ${{ github.run_number }})
+          generate_release_notes: true
+          prerelease: ${{ env.IS_PRERELEASE == 'true' }}
+          make_latest: ${{ env.IS_PRERELEASE == 'true' && 'false' || 'true' }}
+          files: |
+            release-assets/${{ env.APK_NAME }}
+            release-assets/SHA256SUMS.txt
+
+      - name: Upload APK workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SphereCam-v${{ env.VERSION_NAME }}-build${{ github.run_number }}
+          path: release-assets/${{ env.APK_NAME }}
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Clean up temporary keystore
+        if: always()
+        run: rm -f "${RUNNER_TEMP}/release-signing.jks"

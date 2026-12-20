@@ -2,6 +2,24 @@
 
 Commercial-grade Android 360° Photo Sphere camera featuring gyro-driven guided capture, crash-resilient native C++17 + OpenCV background stitching in an isolated `:stitcher` process, 2:1 equirectangular JPEG output with Google GPano XMP, and an OpenGL ES 3.0 offline 360° viewer.
 
+## Download and install
+
+![Release APK](../../actions/workflows/release.yml/badge.svg)
+
+1. Open the **Releases** tab on GitHub and select the **latest** release (for example `SphereCam v0.1.0 (build 1)`).
+2. Download the attached `SphereCam-v<version>-build<number>.apk` file (and `SHA256SUMS.txt` if you want to verify the download).
+3. On your Android device, open the downloaded APK. If Android prompts you, enable **Allow from this source** for your browser or file manager.
+4. Tap **Install** and then **Open**.
+
+### Verify checksum (optional)
+Download both the APK and `SHA256SUMS.txt` into the same folder, then run:
+```bash
+sha256sum -c SHA256SUMS.txt
+```
+Output should end with `OK`.
+
+> **Signing key note:** Android only lets a new APK update over an already-installed version if both APKs were signed with the **same signing key**. If you switch between a debug-signed build and a release-keystore-signed build, uninstall the old version first before installing the new one.
+
 ## Prerequisites
 - Android Studio (current stable)
 - JDK 17 (or container JVM)
