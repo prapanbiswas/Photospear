@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "sessionId": "20261122T101530Z_fix28a",
+  "createdAtEpochMs": 1795000000000,
+  "appVersion": "1.0.0",
+  "status": "CAPTURED",
+  "device": {
+    "manufacturer": "Xiaomi",
+    "model": "23049PCD8G",
+    "androidSdk": 34
+  },
+  "camera": {
+    "cameraId": "0",
+    "sensorOrientation": 90,
+    "imageWidth": 4000,
+    "imageHeight": 3000,
+    "fxPx": 3080.0,
+    "fyPx": 3080.0,
+    "cxPx": 2000.0,
+    "cyPx": 1500.0,
+    "intrinsicsSource": "LENS_INTRINSIC_CALIBRATION",
+    "hfovDeg": 66.0,
+    "vfovDeg": 51.9
+  },
+  "imu": {
+    "sensorType": "GAME_ROTATION_VECTOR",
+    "worldFrame": "GAME",
+    "gyroTrustworthy": true
+  },
+  "capture": {
+    "awbLocked": true,
+    "hdr": false,
+    "jpegQuality": 95,
+    "keepRawFrames": true,
+    "overlapTarget": 0.30,
+    "gridVersion": 1,
+    "portraitHFovDeg": 51.9,
+    "portraitVFovDeg": 66.0,
+    "startHeadingDeg": 123.4,
+    "plannedFrameCount": 28
+  },
+  "frames": [
+    {"id": 0,  "nodeId": "r0c0", "ring": 0, "index": 0, "plannedYawDeg": 0.0,   "plannedPitchDeg": 0.0,   "file": "frames/f000.jpg", "exposureFiles": null, "quat": {"w": 1.000000, "x": 0.0, "y": 0.0, "z":  0.000000}, "capturedAtElapsedNs": 100000000, "exposureTimeNs": 8000000, "iso": 100, "focusDistanceDiopters": 0.0, "neighbors": [{"id": 1, "overlap": 0.35}, {"id": 9, "overlap": 0.35}, {"id": 10, "overlap": 0.22}, {"id": 18, "overlap": 0.22}]},
+    {"id": 1,  "nodeId": "r0c1", "ring": 0, "index": 1, "plannedYawDeg": 36.0,  "plannedPitchDeg": 0.0,   "file": "frames/f001.jpg", "exposureFiles": null, "quat": {"w": 0.951057, "x": 0.0, "y": 0.0, "z":  0.309017}, "capturedAtElapsedNs": 101000000, "exposureTimeNs": 8000000, "iso": 100, "focusDistanceDiopters": 0.0, "neighbors": [{"id": 0, "overlap": 0.35}, {"id": 2, "overlap": 0.35}, {"id": 11, "overlap": 0.22}, {"id": 19, "overlap": 0.22}]},
+    {"id": 2,  "nodeId": "r0c2", "ring": 0, "index": 2, "plannedYawDeg": 72.0,  "plannedPitchDeg": 0.0,   "file": "frames/f002.jpg", "exposureFiles": null, "quat": {"w": 0.809017, "x": 0.0, "y": 0.0, "z":  0.587785}, "capturedAtElapsedNs": 102000000, "exposureTimeNs": 8000000, "iso": 100, "focusDistanceDiopters": 0.0, "neighbors": [{"id": 1, "overlap": 0.35}, {"id": 3, "overlap": 0.35}, {"id": 12, "overlap": 0.22}, {"id": 20, "overlap": 0.22}]},
+    {"id": 3,  "nodeId": "r0c3", "ring": 0, "index": 3, "plannedYawDeg": 108.0, "plannedPitchDeg": 0.0,   "file": "frames/f003.jpg", "exposureFiles": null, "quat": {"w": 0.587785, "x": 0.0, "y": 0.0, "z":  0.809017}, "capturedAtElapsedNs": 103000000, "exposureTimeNs": 8000000, "iso": 100, "focusDistanceDiopters": 0.0, "neighbors": [{"id": 2, "overlap": 0.35}, {"id": 4, "overlap": 0.35}, {"id": 12, "overlap": 0.22}, {"id": 20, "overlap": 0.22}]},
+    {"id": 4,  "nodeId": "r0c4", "ring": 0, "index": 4, "plannedYawDeg": 144.0, "plannedPitchDeg": 0.0,   "file": "frames/f004.jpg", "exposureFiles": null, "quat": {"w": 0.309017, "x": 0.0, "y": 0.0, "z":  0.951057}, "capturedAtElapsedNs": 104000000, "exposureTimeNs": 8000000, "iso": 100, "focusDistanceDiopters": 0.0, "neighbors": [{"id": 3, "overlap": 0.35}, {"id": 5, "overlap": 0.35}, {"id": 13, "overlap": 0.22}, {"id": 21, "overlap": 0.22}]},
+    {"id": 5,  "nodeId": "r0c5", "ring": 0, "index": 5, "plannedYawDeg": 180.0, "plannedPitchDeg": 0.0,   "file": "frames/f005.jpg", "exposureFiles": null, "quat": {"w": 0.000000, "x": 0.0, "y": 0.0, "z":  1.000000}, "capturedAtElapsedNs": 105000000, "exposureTimeNs": 8000000, "iso": 100, "focusDistanceDiopters": 0.0, "neighbors": [{"id": 4, "overlap": 0.35}, {"id": 6, "overlap": 0.35}, {"id": 14, "overlap": 0.22}, {"id": 22, "overlap": 0.22}]},
+    {"id": 6,  "nodeId": "r0c6", "ring": 0, "index": 6, "plannedYawDeg": 216.0, "plannedPitchDeg": 0.0,   "file": "frames/f006.jpg", "exposureFiles": null, "quat": {"w": -0.309017, "x": 0.0, "y": 0.0, "z": 0.951057}, "capturedAtElapsedNs": 106000000, "exposureTimeNs": 8000000, "iso": 100, "focusDistanceDiopters": 0.0, "neighbors": [{"id": 5, "overlap": 0.35}, {"id": 7, "overlap": 0.35}, {"id": 15, "overlap": 0.22}, {"id": 23, "overlap": 0.22}]},
+    {"id": 7,  "nodeId": "r0c7", "ring": 0, "index": 7, "plannedYawDeg": 252.0, "plannedPitchDeg": 0.0,   "file": "frames/f007.jpg", "exposureFiles": null, "quat": {"w": -0.587785, "x": 0.0, "y": 0.0, "z": 0.809017}, "capturedAtElapsedNs": 107000000, "exposureTimeNs": 8000000, "iso": 100, "focusDistanceDiopters": 0.0, "neighbors": [{"id": 6, "overlap": 0.35}, {"id": 8, "overlap": 0.35}, {"id": 16, "overlap": 0.22}, {"id": 24, "overlap": 0.22}]},
+    {"id": 8,  "nodeId": "r0c8", "ring": 0, "index": 8, "plannedYawDeg": 288.0, "plannedPitchDeg": 0.0,   "file": "frames/f008.jpg", "exposureFiles": null, "quat": {"w": -0.809017, "x": 0.0, "y": 0.0, "z": 0.587785}, "capturedAtElapsedNs": 108000000, "exposureTimeNs": 8000000, "iso": 100, "focusDistanceDiopters": 0.0, "neighbors": [{"id": 7, "overlap": 0.35}, {"id": 9, "overlap": 0.35}, {"id": 16, "overlap": 0.22}, {"id": 24, "overlap": 0.22}]},
+    {"id": 9,  "nodeId": "r0c9", "ring": 0, "index": 9, "plannedYawDeg": 324.0, "plannedPitchDeg": 0.0,   "file": "frames/f009.jpg", "exposureFiles": null, "quat": {"w": -0.951057, "x": 0.0, "y": 0.0, "z": 0.309017}, "capturedAtElapsedNs": 109000000, "exposureTimeNs": 8000000, "iso": 100, "focusDistanceDiopters": 0.0, "neighbors": [{"id": 8, "overlap": 0.35}, {"id": 0, "overlap": 0.35}, {"id": 17, "overlap": 0.22}, {"id": 25, "overlap": 0.22}]},
+
+    {"id": 10, "nodeId": "r1c0", "ring": 1, "index": 0, "plannedYawDeg": 0.0,   "plannedPitchDeg": 40.0,  "file": "frames/f010.jpg", "exposureFiles": null, "quat": {"w": 0.939693, "x": 0.342020, "y": 0.0, "z": 0.0}, "capturedAtElapsedNs": 110000000, "exposureTimeNs": 8000000, "iso": 100, "focusDistanceDiopters": 0.0, "neighbors": [{"id": 0, "overlap": 0.22}, {"id": 11, "overlap": 0.30}, {"id": 17, "overlap": 0.30}, {"id": 26, "overlap": 0.18}]},
+    {"id": 11, "nodeId": "r1c1", "ring": 1, "index": 1, "plannedYawDeg": 45.0,  "plannedPitchDeg": 40.0,  "file": "frames/f011.jpg", "exposureFiles": null, "quat": {"w": 0.868241, "x": 0.316015, "y": 0.130899, "z": 0.359642}, "capturedAtElapsedNs": 111000000, "exposureTimeNs": 8000000, "iso": 100, "focusDistanceDiopters": 0.0, "neighbors": [{"id": 1, "overlap": 0.22}, {"id": 10, "overlap": 0.30}, {"id": 12, "overlap": 0.30}, {"id": 26, "overlap": 0.18}]},
+    {"id": 12, "nodeId": "r1c2", "ring": 1, "index": 2, "plannedYawDeg": 90.0,  "plannedPitchDeg": 40.0,  "file": "frames/f012.jpg", "exposureFiles": null, "quat": {"w": 0.664463, "x": 0.241845, "y": 0.241845, "z": 0.664463}, "capturedAtElapsedNs": 112000000, "exposureTimeNs": 8000000, "iso": 100, "focusDistanceDiopters": 0.0, "neighbors": [{"id": 2, "overlap": 0.22}, {"id": 11, "overlap": 0.30}, {"id": 13, "overlap": 0.30}, {"id": 26, "overlap": 0.18}]},
+    {"id": 13, "nodeId": "r1c3", "ring": 1, "index": 3, "plannedYawDeg": 135.0, "plannedPitchDeg": 40.0,  "file": "frames/f013.jpg", "exposureFiles": null, "quat": {"w": 0.359642, "x": 0.130899, "y": 0.316015, "z": 0.868241}, "capturedAtElapsedNs": 113000000, "exposureTimeNs": 8000000, "iso": 100, "focusDistanceDiopters": 0.0, "neighbors": [{"id": 4, "overlap": 0.22}, {"id": 12, "overlap": 0.30}, {"id": 14, "overlap": 0.30}, {"id": 26, "overlap": 0.18}]},
+    {"id": 14, "nodeId": "r1c4", "ring": 1, "index": 4, "plannedYawDeg": 180.0, "plannedPitchDeg": 40.0,  "file": "frames/f014.jpg", "exposureFiles": null, "quat": {"w": 0.000000, "x": 0.000000, "y": 0.342020, "z": 0.939693}, "capturedAtElapsedNs": 114000000, "exposureTimeNs": 8000000, "iso": 100, "focusDistanceDiopters": 0.0, "neighbors": [{"id": 5, "overlap": 0.22}, {"id": 13, "overlap": 0.30}, {"id": 15, "overlap": 0.30}, {"id": 26, "overlap": 0.18}]},
+    {"id": 15, "nodeId": "r1c5", "ring": 1, "index": 5, "plannedYawDeg": 225.0, "plannedPitchDeg": 40.0,  "file": "frames/f015.jpg", "exposureFiles": null, "quat": {"w": -0.359642, "x": -0.130899, "y": 0.316015, "z": 0.868241}, "capturedAtElapsedNs": 115000000, "exposureTimeNs": 8000000, "iso": 100, "focusDistanceDiopters": 0.0, "neighbors": [{"id": 6, "overlap": 0.22}, {"id": 14, "overlap": 0.30}, {"id": 16, "overlap": 0.30}, {"id": 26, "overlap": 0.18}]},
+    {"id": 16, "nodeId": "r1c6", "ring": 1, "index": 6, "plannedYawDeg": 270.0, "plannedPitchDeg": 40.0,  "file": "frames/f016.jpg", "exposureFiles": null, "quat": {"w": -0.664463, "x": -0.241845, "y": 0.241845, "z": 0.664463}, "capturedAtElapsedNs": 116000000, "exposureTimeNs": 8000000, "iso": 100, "focusDistanceDiopters": 0.0, "neighbors": [{"id": 7, "overlap": 0.22}, {"id": 15, "overlap": 0.30}, {"id": 17, "overlap": 0.30}, {"id": 26, "overlap": 0.18}]},
+    {"id": 17, "nodeId": "r1c7", "ring": 1, "index": 7, "plannedYawDeg": 315.0, "plannedPitchDeg": 40.0,  "file": "frames/f017.jpg", "exposureFiles": null, "quat": {"w": -0.868241, "x": -0.316015, "y": 0.130899, "z": 0.359642}, "capturedAtElapsedNs": 117000000, "exposureTimeNs": 8000000, "iso": 100, "focusDistanceDiopters": 0.0, "neighbors": [{"id": 9, "overlap": 0.22}, {"id": 16, "overlap": 0.30}, {"id": 10, "overlap": 0.30}, {"id": 26, "overlap": 0.18}]},
+
+    {"id": 18, "nodeId": "r2c0", "ring": 2, "index": 0, "plannedYawDeg": 0.0,   "plannedPitchDeg": -40.0, "file": "frames/f018.jpg", "exposureFiles": null, "quat": {"w": 0.939693, "x": -0.342020, "y": 0.0, "z": 0.0}, "capturedAtElapsedNs": 118000000, "exposureTimeNs": 8000000, "iso": 100, "focusDistanceDiopters": 0.0, "neighbors": [{"id": 0, "overlap": 0.22}, {"id": 19, "overlap": 0.30}, {"id": 25, "overlap": 0.30}, {"id": 27, "overlap": 0.18}]},
+    {"id": 19, "nodeId": "r2c1", "ring": 2, "index": 1, "plannedYawDeg": 45.0,  "plannedPitchDeg": -40.0, "file": "frames/f019.jpg", "exposureFiles": null, "quat": {"w": 0.868241, "x": -0.316015, "y": -0.130899, "z": 0.359642}, "capturedAtElapsedNs": 119000000, "exposureTimeNs": 8000000, "iso": 100, "focusDistanceDiopters": 0.0, "neighbors": [{"id": 1, "overlap": 0.22}, {"id": 18, "overlap": 0.30}, {"id": 20, "overlap": 0.30}, {"id": 27, "overlap": 0.18}]},
+    {"id": 20, "nodeId": "r2c2", "ring": 2, "index": 2, "plannedYawDeg": 90.0,  "plannedPitchDeg": -40.0, "file": "frames/f020.jpg", "exposureFiles": null, "quat": {"w": 0.664463, "x": -0.241845, "y": -0.241845, "z": 0.664463}, "capturedAtElapsedNs": 120000000, "exposureTimeNs": 8000000, "iso": 100, "focusDistanceDiopters": 0.0, "neighbors": [{"id": 2, "overlap": 0.22}, {"id": 19, "overlap": 0.30}, {"id": 21, "overlap": 0.30}, {"id": 27, "overlap": 0.18}]},
+    {"id": 21, "nodeId": "r2c3", "ring": 2, "index": 3, "plannedYawDeg": 135.0, "plannedPitchDeg": -40.0, "file": "frames/f021.jpg", "exposureFiles": null, "quat": {"w": 0.359642, "x": -0.130899, "y": -0.316015, "z": 0.868241}, "capturedAtElapsedNs": 121000000, "exposureTimeNs": 8000000, "iso": 100, "focusDistanceDiopters": 0.0, "neighbors": [{"id": 4, "overlap": 0.22}, {"id": 20, "overlap": 0.30}, {"id": 22, "overlap": 0.30}, {"id": 27, "overlap": 0.18}]},
+    {"id": 22, "nodeId": "r2c4", "ring": 2, "index": 4, "plannedYawDeg": 180.0, "plannedPitchDeg": -40.0, "file": "frames/f022.jpg", "exposureFiles": null, "quat": {"w": 0.000000, "x": 0.000000, "y": -0.342020, "z": 0.939693}, "capturedAtElapsedNs": 122000000, "exposureTimeNs": 8000000, "iso": 100, "focusDistanceDiopters": 0.0, "neighbors": [{"id": 5, "overlap": 0.22}, {"id": 21, "overlap": 0.30}, {"id": 23, "overlap": 0.30}, {"id": 27, "overlap": 0.18}]},
+    {"id": 23, "nodeId": "r2c5", "ring": 2, "index": 5, "plannedYawDeg": 225.0, "plannedPitchDeg": -40.0, "file": "frames/f023.jpg", "exposureFiles": null, "quat": {"w": -0.359642, "x": 0.130899, "y": -0.316015, "z": 0.868241}, "capturedAtElapsedNs": 123000000, "exposureTimeNs": 8000000, "iso": 100, "focusDistanceDiopters": 0.0, "neighbors": [{"id": 6, "overlap": 0.22}, {"id": 22, "overlap": 0.30}, {"id": 24, "overlap": 0.30}, {"id": 27, "overlap": 0.18}]},
+    {"id": 24, "nodeId": "r2c6", "ring": 2, "index": 6, "plannedYawDeg": 270.0, "plannedPitchDeg": -40.0, "file": "frames/f024.jpg", "exposureFiles": null, "quat": {"w": -0.664463, "x": 0.241845, "y": -0.241845, "z": 0.664463}, "capturedAtElapsedNs": 124000000, "exposureTimeNs": 8000000, "iso": 100, "focusDistanceDiopters": 0.0, "neighbors": [{"id": 7, "overlap": 0.22}, {"id": 23, "overlap": 0.30}, {"id": 25, "overlap": 0.30}, {"id": 27, "overlap": 0.18}]},
+    {"id": 25, "nodeId": "r2c7", "ring": 2, "index": 7, "plannedYawDeg": 315.0, "plannedPitchDeg": -40.0, "file": "frames/f025.jpg", "exposureFiles": null, "quat": {"w": -0.868241, "x": 0.316015, "y": -0.130899, "z": 0.359642}, "capturedAtElapsedNs": 125000000, "exposureTimeNs": 8000000, "iso": 100, "focusDistanceDiopters": 0.0, "neighbors": [{"id": 9, "overlap": 0.22}, {"id": 24, "overlap": 0.30}, {"id": 18, "overlap": 0.30}, {"id": 27, "overlap": 0.18}]},
+
+    {"id": 26, "nodeId": "zenith", "ring": 3, "index": 0, "plannedYawDeg": 0.0, "plannedPitchDeg":  85.0, "file": "frames/f026.jpg", "exposureFiles": null, "quat": {"w": 0.707107, "x":  0.707107, "y": 0.0, "z": 0.0}, "capturedAtElapsedNs": 126000000, "exposureTimeNs": 8000000, "iso": 100, "focusDistanceDiopters": 0.0, "neighbors": [{"id": 10, "overlap": 0.18}, {"id": 12, "overlap": 0.18}, {"id": 14, "overlap": 0.18}, {"id": 16, "overlap": 0.18}]},
+    {"id": 27, "nodeId": "nadir",  "ring": 4, "index": 0, "plannedYawDeg": 0.0, "plannedPitchDeg": -85.0, "file": "frames/f027.jpg", "exposureFiles": null, "quat": {"w": 0.707107, "x": -0.707107, "y": 0.0, "z": 0.0}, "capturedAtElapsedNs": 127000000, "exposureTimeNs": 8000000, "iso": 100, "focusDistanceDiopters": 0.0, "neighbors": [{"id": 18, "overlap": 0.18}, {"id": 20, "overlap": 0.18}, {"id": 22, "overlap": 0.18}, {"id": 24, "overlap": 0.18}]}
+  ],
+  "output": null
+}

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Outer sphere ring inside 66dp safe zone (radius 26dp centered at 54,54) -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,28 A26,26 0 1,0 54,80 A26,26 0 1,0 54,28 Z"
+        android:strokeWidth="3.2"
+        android:strokeColor="#22D3EE" />
+
+    <!-- Equatorial latitude ring -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M28,54 A26,9 0 1,0 80,54 A26,9 0 1,0 28,54 Z"
+        android:strokeWidth="2.4"
+        android:strokeColor="#E2E8F0" />
+
+    <!-- Upper latitude ring -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M33,40 A21,6 0 1,0 75,40 A21,6 0 1,0 33,40 Z"
+        android:strokeWidth="1.8"
+        android:strokeColor="#7DD3FC" />
+
+    <!-- Lower latitude ring -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M33,68 A21,6 0 1,0 75,68 A21,6 0 1,0 33,68 Z"
+        android:strokeWidth="1.8"
+        android:strokeColor="#7DD3FC" />
+
+    <!-- Meridian longitude arc -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,28 A11,26 0 1,0 54,80 A11,26 0 1,0 54,28 Z"
+        android:strokeWidth="2.2"
+        android:strokeColor="#E2E8F0" />
+
+    <!-- Center optical target dot -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M54,50 A4,4 0 1,0 54,58 A4,4 0 1,0 54,50 Z" />
+</vector>

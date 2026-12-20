@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "components": [
+    {
+      "id": "androidx-activity-compose",
+      "name": "AndroidX Activity Compose",
+      "version": "1.10.1",
+      "spdx": "Apache-2.0",
+      "copyright": "Copyright (C) The Android Open Source Project",
+      "url": "https://developer.android.com/jetpack/androidx/releases/activity",
+      "textFile": "apache-2.0.txt",
+      "usedIn": "single-activity host and edge-to-edge system bar setup",
+      "notice": null
+    },
+    {
+      "id": "androidx-core-ktx",
+      "name": "AndroidX Core KTX",
+      "version": "1.18.0",
+      "spdx": "Apache-2.0",
+      "copyright": "Copyright (C) The Android Open Source Project",
+      "url": "https://developer.android.com/jetpack/androidx/releases/core",
+      "textFile": "apache-2.0.txt",
+      "usedIn": "file sharing, permission checks, and Android compatibility helpers",
+      "notice": null
+    },
+    {
+      "id": "androidx-datastore",
+      "name": "AndroidX DataStore Preferences",
+      "version": "1.1.7",
+      "spdx": "Apache-2.0",
+      "copyright": "Copyright (C) The Android Open Source Project",
+      "url": "https://developer.android.com/jetpack/androidx/releases/datastore",
+      "textFile": "apache-2.0.txt",
+      "usedIn": "offline user preferences storage",
+      "notice": null
+    },
+    {
+      "id": "androidx-lifecycle",
+      "name": "AndroidX Lifecycle",
+      "version": "2.8.7",
+      "spdx": "Apache-2.0",
+      "copyright": "Copyright (C) The Android Open Source Project",
+      "url": "https://developer.android.com/jetpack/androidx/releases/lifecycle",
+      "textFile": "apache-2.0.txt",
+      "usedIn": "ViewModel state holders and lifecycle-aware sensor collection",
+      "notice": null
+    },
+    {
+      "id": "androidx-navigation-compose",
+      "name": "AndroidX Navigation Compose",
+      "version": "2.8.9",
+      "spdx": "Apache-2.0",
+      "copyright": "Copyright (C) The Android Open Source Project",
+      "url": "https://developer.android.com/jetpack/androidx/releases/navigation",
+      "textFile": "apache-2.0.txt",
+      "usedIn": "screen routing and viewer deep links",
+      "notice": null
+    },
+    {
+      "id": "jetpack-compose",
+      "name": "Jetpack Compose & Material 3",
+      "version": "BOM 2024.09.00",
+      "spdx": "Apache-2.0",
+      "copyright": "Copyright (C) The Android Open Source Project",
+      "url": "https://developer.android.com/jetpack/compose",
+      "textFile": "apache-2.0.txt",
+      "usedIn": "user interface, theming, onboarding pager, and settings screens",
+      "notice": null
+    },
+    {
+      "id": "kotlin-stdlib",
+      "name": "Kotlin Standard Library",
+      "version": "2.4.21",
+      "spdx": "Apache-2.0",
+      "copyright": "Copyright (c) 2010-2025 JetBrains s.r.o. and Kotlin Programming Language contributors",
+      "url": "https://kotlinlang.org",
+      "textFile": "apache-2.0.txt",
+      "usedIn": "core and app modules",
+      "notice": null
+    },
+    {
+      "id": "kotlinx-coroutines",
+      "name": "kotlinx.coroutines",
+      "version": "1.10.2",
+      "spdx": "Apache-2.0",
+      "copyright": "Copyright (c) 2016-2025 JetBrains s.r.o.",
+      "url": "https://github.com/Kotlin/kotlinx.coroutines",
+      "textFile": "apache-2.0.txt",
+      "usedIn": "background I/O, texture loading, and asynchronous flows",
+      "notice": null
+    },
+    {
+      "id": "kotlinx-serialization",
+      "name": "kotlinx.serialization",
+      "version": "1.8.1",
+      "spdx": "Apache-2.0",
+      "copyright": "Copyright (c) 2017-2025 JetBrains s.r.o.",
+      "url": "https://github.com/Kotlin/kotlinx.serialization",
+      "textFile": "apache-2.0.txt",
+      "usedIn": "offline license index and session metadata models",
+      "notice": null
+    },
+    {
+      "id": "libjpeg-turbo",
+      "name": "libjpeg-turbo",
+      "version": "3.2.0",
+      "spdx": "BSD-3-Clause",
+      "copyright": "Copyright (C) 2009-2026 D. R. Commander; Copyright (C) 2018-2023 Randy; Independent JPEG Group",
+      "url": "https://github.com/libjpeg-turbo/libjpeg-turbo",
+      "textFile": "libjpeg-turbo-3.2.0-license.txt",
+      "usedIn": "native equirectangular JPEG encoding and region decoding in libspherecam_stitcher.so",
+      "notice": "This software is based in part on the work of the Independent JPEG Group.\n\nlibjpeg-turbo Licenses (verbatim excerpt from LICENSE.md):\nlibjpeg-turbo is covered by two compatible BSD-style open source licenses:\n- The IJG (Independent JPEG Group) License, which is listed in README.ijg\n- The Modified (3-clause) BSD License\n- The libjpeg-turbo SIMD source code and zlib are covered by the zlib License (https://spdx.org/licenses/Zlib.html), which is subsumed by the IJG License in the context of the cjpeg and djpeg programs and the libjpeg API library."
+    },
+    {
+      "id": "nlohmann-json",
+      "name": "nlohmann/json",
+      "version": "3.12.0",
+      "spdx": "MIT",
+      "copyright": "Copyright (c) 2013-2025 Niels Lohmann",
+      "url": "https://github.com/nlohmann/json",
+      "textFile": "nlohmann-json-3.12.0-license.txt",
+      "usedIn": "C++17 stitch request JSON parsing and self-test output",
+      "notice": null
+    },
+    {
+      "id": "opencv",
+      "name": "OpenCV (Android AAR & Native C++)",
+      "version": "4.14.0",
+      "spdx": "Apache-2.0",
+      "copyright": "Copyright (C) 2000-2025 Intel Corporation, Willow Garage Inc., NVIDIA Corporation, AMD, OpenCV Foundation, Itseez Inc., Xperience AI, OpenCV AI",
+      "url": "https://opencv.org",
+      "textFile": "opencv-4.14.0-license.txt",
+      "usedIn": "native feature detection (SIFT/AKAZE), exposure fusion, and cv::detail stitching pipeline",
+      "notice": "OpenCV 4.14.0 built statically from upstream source via scripts/build_opencv_android.sh (modules: core, imgproc, imgcodecs, features2d, flann, calib3d, stitching, photo; OPENCV_ENABLE_NONFREE=OFF; BUILD_JAVA=OFF; linked against libjpeg-turbo 3.2.0, bundled zlib and libpng). Verified org.opencv:opencv:4.14.0 Maven AAR (prefab/modules/opencv_java4/libs/<abi>/libopencv_java4.so) did not export cv::detail::BestOf2NearestMatcher.\n\nCopyright (C) 2000-2022, Intel Corporation, all rights reserved.\nCopyright (C) 2009-2011, Willow Garage Inc., all rights reserved.\nCopyright (C) 2009-2016, NVIDIA Corporation, all rights reserved.\nCopyright (C) 2010-2013, Advanced Micro Devices, Inc., all rights reserved.\nCopyright (C) 2015-2023, OpenCV Foundation, all rights reserved.\nCopyright (C) 2008-2016, Itseez Inc., all rights reserved.\nCopyright (C) 2019-2023, Xperience AI, all rights reserved.\nCopyright (C) 2019-2022, Shenzhen Institute of Artificial Intelligence and Robotics for Society, all rights reserved.\nCopyright (C) 2022-2023, Southern University of Science And Technology, all rights reserved.\nCopyright (C) 2023-2025, OpenCV AI, all rights reserved.\n\nThird party copyrights are property of their respective owners.\n\nThis folder contains libraries and headers of a few very popular still image codecs\nused by imgcodecs module.\nThe libraries and headers are preferably to build Win32 and Win64 versions of OpenCV.\nOn UNIX systems all the libraries are automatically detected by configure script.\nIn order to use these versions of libraries instead of system ones on UNIX systems you\nshould use BUILD_<library_name> CMake flags (for example, BUILD_PNG for the libpng library).\n\n------------------------------------------------------------------------------------\nlibjpeg (deprecated)  The Independent JPEG Group's JPEG software.\n                      Copyright (C) 1991-2012, Thomas G. Lane, Guido Vollbeding.\n                      See IGJ home page http://www.ijg.org\n                      for details and links to the source code\n\nlibjpeg-turbo         libjpeg-turbo is covered by three compatible BSD-style open source licenses.\n                      Refer to [LICENSE.md](libjpeg-turbo/LICENSE.md) for a roll-up of license terms.\n\n                      Site: https://github.com/libjpeg-turbo/libjpeg-turbo\n                      API is compatible with original libjpeg.\n\n                      WITH_JPEG CMake option must be ON to add libjpeg or libjpeg-turbo support to imgcodecs.\n                      BUILD_JPEG=ON selects libjpeg-turbo by default (since OpenCV 3.4.2).\n                      Enable BUILD_JPEG_TURBO_DISABLE=ON to force using of libjpeg (this option is removed in OpenCV 4.0).\n                      SIMD instructions are enabled by default. Use ENABLE_LIBJPEG_TURBO_SIMD to control SIMD instructions.\n------------------------------------------------------------------------------------\nlibpng                Portable Network Graphics library.\n                      The license and copyright notes can be found in libpng/LICENSE.\n                      See libpng home page http://www.libpng.org\n                      for details and links to the source code\n\n                      WITH_PNG CMake option must be ON to add libpng support to imgcodecs.\n                      \nlibspng               Portable Network Graphics library.\n                      The license and copyright notes can be found in libspng/LICENSE.\n                      See libspng home page https://libspng.org\n                      for details and links to the source code\n                      \n                      WITH_SPNG CMake option must be ON to add libspng support to imgcodecs\n------------------------------------------------------------------------------------\nlibtiff               Tag Image File Format (TIFF) Software\n                      Copyright (c) 1988-1997 Sam Leffler\n                      Copyright (c) 1991-1997 Silicon Graphics, Inc.\n                      See libtiff home page #1 http://www.simplesystems.org/libtiff/\n                                            #2 https://libtiff.gitlab.io/libtiff/\n                      for details and links to the source code\n\n                      WITH_TIFF CMake option must be ON to add libtiff & zlib support to imgcodecs.\n------------------------------------------------------------------------------------\nzlib                  General purpose LZ77 compression library\n                      Copyright (C) 1995-2022 Jean-loup Gailly and Mark Adler.\n                      See zlib home page http://www.zlib.net\n                      for details and links to the source code\n\nzlib-ng               zlib data compression library for the next generation systems\n                      (C) 1995-2013 Jean-loup Gailly and Mark Adler\n                      See zlib-ng official GitHub repository\n                      https://github.com/zlib-ng/zlib-ng.git\n                      for details and links to source code\n\n                      WITH_ZLIB_NG CMake option must be ON to use zlib-ng as the zlib implementation.\n------------------------------------------------------------------------------------\njasper                JasPer is a collection of software\n                      (i.e., a library and application programs) for the coding\n                      and manipulation of images.  This software can handle image data in a\n                      variety of formats.  One such format supported by JasPer is the JPEG-2000\n                      format defined in ISO/IEC 15444-1.\n\n                      Copyright (c) 1999-2000 Image Power, Inc.\n                      Copyright (c) 1999-2000 The University of British Columbia\n                      Copyright (c) 2001-2003 Michael David Adams\n\n                      See JasPer official GitHub repository\n                      https://github.com/jasper-software/jasper.git\n                      for details and links to source code\n------------------------------------------------------------------------------------\nopenexr               OpenEXR is a high dynamic-range (HDR) image file format developed\n                      by Industrial Light & Magic for use in computer imaging applications.\n\n                      Copyright (c) 2006, Industrial Light & Magic, a division of Lucasfilm\n                      Entertainment Company Ltd. Portions contributed and copyright held by\n                      others as indicated. All rights reserved.\n\n                      The project homepage: http://www.openexr.com\n------------------------------------------------------------------------------------\nffmpeg                FFmpeg is a complete, cross-platform solution to record,\n                      convert and stream audio and video. It includes libavcodec -\n                      the leading audio/video codec library, and also libavformat, libavutils and\n                      other helper libraries that are used by OpenCV (in videoio module) to\n                      read and write video files.\n\n                      Copyright (c) 2001 Fabrice Bellard\n\n                      The project homepage: http://ffmpeg.org/.\n                      \n                      * On Linux/OSX we link user-installed ffmpeg (or ffmpeg fork libav).\n                      * On Windows we use pre-built ffmpeg binaries,\n                        see opencv/3rdparty/ffmpeg/readme.txt for details and licensing information\n------------------------------------------------------------------------------------"
+    }
+  ]
+}

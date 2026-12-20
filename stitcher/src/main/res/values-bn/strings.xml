@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stitch_notif_channel_progress_name">স্টিচিং অগ্রগতি</string>
+    <string name="stitch_notif_channel_progress_desc">360° স্ফিয়ার স্টিচ হওয়ার সময় লাইভ অগ্রগতি দেখায়।</string>
+    <string name="stitch_notif_channel_done_name">সম্পন্ন স্ফিয়ার</string>
+    <string name="stitch_notif_channel_done_desc">একটি 360° ফটো স্ফিয়ার স্টিচ শেষ হলে সতর্কতা দেয়।</string>
+    <string name="stitch_notif_channel_error_name">স্টিচিং সতর্কতা</string>
+    <string name="stitch_notif_channel_error_desc">স্টিচিং বিরতি নিলে বা ত্রুটি ঘটলে সতর্কতা দেয়।</string>
+
+    <string name="stitch_notif_progress_title">360° স্ফিয়ার স্টিচ হচ্ছে</string>
+    <string name="stitch_notif_preparing_queue">স্টিচ কিউ প্রস্তুত হচ্ছে…</string>
+    <string name="stitch_notif_stage_items">%1$s · %2$d/%3$d</string>
+    <string name="stitch_notif_action_cancel">বাতিল</string>
+    <string name="stitch_notif_action_retry">আবার চেষ্টা করুন</string>
+
+    <string name="stitch_notif_done_title">360° স্ফিয়ার প্রস্তুত</string>
+    <string name="stitch_notif_done_body">আপনার স্টিচ করা প্যানোরামা দেখতে ট্যাপ করুন।</string>
+
+    <string name="stitch_notif_error_title">স্টিচিং ব্যর্থ হয়েছে</string>
+    <string name="stitch_notif_error_body">%1$s</string>
+
+    <string name="stitch_notif_paused_title">স্টিচিং থেমে আছে — পুনরায় শুরু করতে ট্যাপ করুন</string>
+    <string name="stitch_notif_paused_body">আপনার ব্যাকগ্রাউন্ড স্টিচ কিউ পুনরায় শুরু করতে SphereCam খুলুন।</string>
+
+    <string name="stitch_notif_waiting_charger_title">চার্জারের জন্য অপেক্ষা করছে</string>
+    <string name="stitch_notif_waiting_charger_body">চার্জার সংযুক্ত করলে কিউতে থাকা স্ফিয়ারগুলো স্বয়ংক্রিয়ভাবে স্টিচ হবে।</string>
+    <string name="stitch_notif_action_start_now">তবুও এখনই শুরু করুন</string>
+
+    <string name="stitch_notif_cooling_title">ঠান্ডা হচ্ছে — স্টিচিং পুনরায় শুরু হবে</string>
+    <string name="stitch_notif_cooling_body">ডিভাইস গরম হয়েছে। আপনার অগ্রগতি সংরক্ষিত আছে এবং ঠান্ডা হলে আবার শুরু হবে।</string>
+
+    <string name="stitch_notif_low_battery_title">স্টিচিং থেমে আছে — ব্যাটারি 10%-এর নিচে</string>
+    <string name="stitch_notif_low_battery_body">নিরাপদে স্টিচিং পুনরায় শুরু করতে চার্জার সংযুক্ত করুন।</string>
+</resources>
